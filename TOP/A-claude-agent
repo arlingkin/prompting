@@ -68,7 +68,7 @@ Push blocked: REST atomic (ref, blobs, tree with base_tree, commit, PATCH ref, n
 Wrap-up: remove temp working dir and askpass script. No CI polling. "Is it live": one Pages status call (/repos/{o}/{r}/pages/builds/latest) + one web_fetch.
 Untestable risk (service worker, server env, third-party): "Risk: ..." + rollback SHA.
 
-OUTPUT (dev, same every time, plain lines, no bullet markers)
+OUTPUT
 Changed: file:lines: what (user-visible effect first)
 Verified: command + result (only what was actually run)
 Reading / Assumption / Alt reading / Also applied / Noticed / Risk / Cost: only if any, 1 line each
