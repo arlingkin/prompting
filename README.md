@@ -45,18 +45,18 @@ Pemicu dikenali dari maknanya, jadi variasi kata yang mirip biasanya tetap terba
 
 | File | Keterangan |
 | --- | --- |
-| [`generalpc.md`](TOP/generalpc.md) | Instruksi umum sebelumnya |
-| [`claude-agent-general.md`](TOP/claude-agent-general.md) | Versi umum dari agent, satu keluarga dengan `generalpc.md` |
-| [`claude-agent.md`](TOP/claude-agent.md) | Agent dev dasar, tanpa memori antar chat |
-| [`claude-best-without-claude.md`](TOP/claude-best-without-claude.md) | Memori di luar repo, tidak ada file tambahan yang di-commit |
-| [`awesome-claude-ultimate.md`](TOP/awesome-claude-ultimate.md) | Memori di `CLAUDE.md` dalam repo |
-| [`awesome-instructions-ultimate.md`](TOP/awesome-instructions-ultimate.md) | Memori `CLAUDE.md` plus tahan chat terputus |
-| [`agent-dev.md`](TOP/agent-dev.md) | Instruksi dev agent |
-| [`dev-agent.md`](TOP/dev-agent.md) | Dev agent versi penuh |
-| [`dev-agent-lite.md`](TOP/dev-agent-lite.md) | Dev agent versi ringan |
-| [`dev-agent-sharp-lite.md`](TOP/dev-agent-sharp-lite.md) | Dev agent ringan dan lebih tajam |
-| [`impersonatedpc.md`](TOP/impersonatedpc.md) | Dev agent hemat kuota (free plan) |
-| [`static-website-github.md`](TOP/static-website-github.md) | Website statis di GitHub |
+| [`generalpc.md`](generalpc.md) | Instruksi umum sebelumnya |
+| [`Aclaude-agent-general`](<TOP/Aclaude-agent-general>) | Versi umum dari agent, satu keluarga dengan `generalpc.md` |
+| [`A-claude-agent`](<TOP/A-claude-agent>) | Agent dev dasar, tanpa memori antar chat |
+| [`Aclaude-best-without-claude.md`](<TOP/Aclaude-best-without-claude.md>) | Memori di luar repo, tidak ada file tambahan yang di-commit |
+| [`Awesome-claude-ultimate`](<TOP/Awesome-claude-ultimate>) | Memori di `CLAUDE.md` dalam repo |
+| [`Awesome-instructions-ultimate`](<TOP/Awesome-instructions-ultimate>) | Memori `CLAUDE.md` plus tahan chat terputus |
+| [`Agent-dev`](<TOP/Agent-dev>) | Instruksi dev agent |
+| [`dev-agent`](<TOP/dev-agent>) | Dev agent versi penuh |
+| [`dev-agent-lite`](<TOP/dev-agent-lite>) | Dev agent versi ringan |
+| [`dev-agent-sharp-lite`](<TOP/dev-agent-sharp-lite>) | Dev agent ringan dan lebih tajam |
+| [`impersonatedpc`](impersonatedpc) | Dev agent hemat kuota (free plan) |
+| [`static website project hosted on GitHub`](<TOP/static website project hosted on GitHub>) | Website statis di GitHub |
 
 Versi lama yang tidak lagi dirawat ada di [`archive/`](archive/).
 
@@ -65,6 +65,8 @@ Versi lama yang tidak lagi dirawat ada di [`archive/`](archive/).
 ```text
 .
 ├── generalrevolution.md   # instruksi utama
+├── generalpc.md           # instruksi umum sebelumnya
+├── impersonatedpc         # dev agent hemat kuota
 ├── TOP/                   # instruksi lain yang aktif
 ├── archive/               # versi lama untuk referensi
 ├── README.md
