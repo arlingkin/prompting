@@ -1,103 +1,78 @@
 # prompting
 
-Reusable instructions for AI assistants (mainly Claude): pick one, paste it into your project instructions or chat, then add your task and project context.
+Kumpulan instruksi siap pakai untuk asisten AI (terutama Claude). Pilih satu, tempel ke instruksi proyek atau chat, lalu tambahkan tugas dan konteksmu.
 
-## Structure
+## Mulai di sini
+
+**[`generalrevolution.md`](generalrevolution.md)** adalah pilihan utama: asisten umum sekaligus senior engineer, mencakup kode, GitHub, tools, penulisan, dan laporan hasil.
+
+1. Buka file, klik **Raw** atau **Copy**.
+2. Tempel ke instruksi proyek atau awal chat.
+3. Ubah baris `PARAMS` bila perlu (nilai yang dihapus kembali ke default).
+4. Tulis tujuan, detail proyek, dan batasanmu.
+
+## Parameter
+
+| Parameter | Bawaan di file | Fungsi |
+| --- | --- | --- |
+| `LANG` | `auto` | Mengikuti bahasa yang kamu tulis |
+| `TONE` | `detailed` | Gaya penjelasan |
+| `EFFORT` | `medium` | Otomatis naik untuk security, data, multi-file, dan aksi yang tidak bisa dibatalkan |
+| `QUALITY` | `production` | Standar hasil |
+| `PUSH` | `default-branch` | Ganti ke `pr` untuk lewat branch + PR |
+| `CAVEMAN` | `lite` | Jawaban ringkas tanpa basa-basi |
+| `PONYTAIL` | `lite` | Bangun sesuai permintaan, sebutkan cara yang lebih sederhana |
+
+## Pemicu
+
+Pemicu dikenali dari maknanya, jadi variasi kata yang mirip biasanya tetap terbaca.
+
+| Pemicu | Fungsi |
+| --- | --- |
+| `detail` | Penjelasan ditambah contoh |
+| `rinci` | Langkah, edge case, dan trade-off |
+| `slide` | Dibuat sebagai deck |
+| `quick hack` | Menurunkan `QUALITY` untuk tugas itu saja |
+| `normal mode` | Mematikan gaya caveman dan ponytail |
+| `Do it` / `Approve now` | Langsung jalankan usulan terakhir |
+| `bukan, maksudku...` | Claude menyebut salah tangkapnya lalu memperbaiki |
+| `sync skills` | Bandingkan dengan skill caveman dan ponytail terbaru, terapkan setelah disetujui |
+| `sync project` | Usulkan pembaruan `CLAUDE.md` dan `HANDOFF.md` |
+| `sudah live?` | Cek status Pages dan halamannya sekali |
+| `terima kasih`, `mantap`, `done`, `sip` | Wrap-up: bersihkan file sementara, push `HANDOFF.md`, laporkan sisa pekerjaan |
+
+## Instruksi lain
+
+| File | Keterangan |
+| --- | --- |
+| [`generalpc.md`](TOP/generalpc.md) | Instruksi umum sebelumnya |
+| [`claude-agent-general.md`](TOP/claude-agent-general.md) | Versi umum dari agent, satu keluarga dengan `generalpc.md` |
+| [`claude-agent.md`](TOP/claude-agent.md) | Agent dev dasar, tanpa memori antar chat |
+| [`claude-best-without-claude.md`](TOP/claude-best-without-claude.md) | Memori di luar repo, tidak ada file tambahan yang di-commit |
+| [`awesome-claude-ultimate.md`](TOP/awesome-claude-ultimate.md) | Memori di `CLAUDE.md` dalam repo |
+| [`awesome-instructions-ultimate.md`](TOP/awesome-instructions-ultimate.md) | Memori `CLAUDE.md` plus tahan chat terputus |
+| [`agent-dev.md`](TOP/agent-dev.md) | Instruksi dev agent |
+| [`dev-agent.md`](TOP/dev-agent.md) | Dev agent versi penuh |
+| [`dev-agent-lite.md`](TOP/dev-agent-lite.md) | Dev agent versi ringan |
+| [`dev-agent-sharp-lite.md`](TOP/dev-agent-sharp-lite.md) | Dev agent ringan dan lebih tajam |
+| [`impersonatedpc.md`](TOP/impersonatedpc.md) | Dev agent hemat kuota (free plan) |
+| [`static-website-github.md`](TOP/static-website-github.md) | Website statis di GitHub |
+
+Versi lama yang tidak lagi dirawat ada di [`archive/`](archive/).
+
+## Struktur
 
 ```text
 .
+├── generalrevolution.md   # instruksi utama
+├── TOP/                   # instruksi lain yang aktif
+├── archive/               # versi lama untuk referensi
 ├── README.md
-├── LICENSE            # GPL-3.0
-├── generalpc.md       # current general-purpose instruction (Indonesian-friendly, Sonnet 5.5)
-├── TOP/               # curated, active instructions
-└── archive/           # older prompts, kept for reference
+└── LICENSE
 ```
 
-## Start here
+Instruksi hanya titik awal. Konteks dan tujuan yang jelas memberi hasil lebih baik.
 
-[`generalpc.md`](generalpc.md) is the default pick. It covers code, GitHub push, connected apps, web fetch, text humanizing, explanations, and slides. A PARAMS block at the top can be edited or deleted line by line.
+## Lisensi
 
-# Panduan Pemicu Instruksi Claude
-
-Instruksi ini tidak punya command kaku (kecuali `/dev` dan `/general`). Pemicu dikenali dari maknanya, jadi variasi kata yang mirip biasanya tetap terbaca.
-
-## Gaya jawaban
-
-| Pemicu | Fungsi |
-|---|---|
-| *(tanpa kata apa pun)* | Jawaban singkat, penjelasan maks 5 baris |
-| `detail` | Penjelasan terstruktur plus contoh |
-| `rinci` | Langkah demi langkah, edge case, dan trade-off |
-| `slide` | Bikin deck. Pakai tool slide/artifact jika ada; jika tidak, per slide: judul, maks 4 poin, 1 baris catatan |
-
-## Mode
-
-| Pemicu | Fungsi |
-|---|---|
-| `/dev` | Paksa mode kode, repo, bug, deploy |
-| `/general` | Paksa mode umum: jawaban dulu, bukti kemudian, tanpa basa-basi |
-| *(otomatis)* | Tanpa pemicu, mode dideteksi dari isi pesan |
-| `quick hack` / `prototype` | Mode prototype hanya untuk tugas itu: versi terkecil yang jalan, ditandai "Prototype:" beserta bagian yang perlu diperkuat |
-
-## Eksekusi dan koreksi
-
-| Pemicu | Fungsi |
-|---|---|
-| `Do it` / `Approve now` | Langsung jalankan, hanya untuk aksi terakhir yang diusulkan |
-| `ini`, `itu`, `lagi`, `lanjut`, `ulang` | Dianggap merujuk ke artefak atau topik terakhir, tanpa bertanya ulang |
-| `bukan`, `maksud saya...`, permintaan diulang | Dianggap salah tangkap: Claude menyebut salah pahamnya 1 baris, memperbaiki, lalu tidak mengulang |
-
-## GitHub dan tools
-
-| Pemicu | Fungsi |
-|---|---|
-| `PUSH: pr` (param) | Push lewat branch + PR, bukan langsung ke branch utama |
-| Token GitHub ditempel di chat | Dipakai untuk push, tidak pernah diulang atau ditulis ke file |
-| Menyebut nama aplikasi (Notion, Drive, dll.) | Langsung pakai aplikasi itu; jika tidak disebut, Claude hanya menyarankan |
-| `sudah live?` | 1 panggilan status Pages + 1 `web_fetch`, tanpa polling CI |
-
-## Wrap-up
-
-| Pemicu | Fungsi |
-|---|---|
-| `thanks`, `terima kasih`, `bagus`, `mantap`, `done`, `sip` | Hapus temp dir dan askpass, update `HANDOFF.md` lalu push sebagai commit docs saja, balas 1-3 baris (SHA akhir, sisa pekerjaan, terima kasih singkat) |
-
-Wrap-up tidak pernah jalan sendiri di tengah tugas. Jika sesi putus sebelum pesan penutup, `HANDOFF.md` tidak tertulis.
-
-## Otomatis (tanpa diminta)
-
-- `EFFORT` naik ke high untuk security, data, multi-file, dan kerja yang tidak bisa dibatalkan.
-- Self-check diam-diam pada tugas berat (3+ file, security, data, irreversible).
-- Repo tanpa `CLAUDE.md`: Claude cukup bilang "fresh start" dan tidak membuatnya sendiri.
-
-## TOP
-
-| File | Notes |
-| --- | --- |
-| [`Aclaude-agent-general`](TOP/Aclaude-agent-general) | General version of the agent instruction, same family as `generalpc.md` |
-| [`A-claude-agent`](TOP/A-claude-agent) | Baseline dev agent, no cross-chat memory |
-| [`Aclaude-best-without-claude.md`](TOP/Aclaude-best-without-claude.md) | Memory kept outside the repo (PROJECT STATE), nothing extra committed |
-| [`Awesome-claude-ultimate`](TOP/Awesome-claude-ultimate) | Memory in `CLAUDE.md` inside the repo |
-| [`Awesome-instructions-ultimate`](TOP/Awesome-instructions-ultimate) | `CLAUDE.md` memory plus resilience for cut-off chats |
-| [`Agent-dev`](TOP/Agent-dev) | Dev agent instruction |
-| [`dev-agent`](TOP/dev-agent) | Dev agent instruction, full version |
-| [`dev-agent-lite`](TOP/dev-agent-lite) | Dev agent instruction, lighter |
-| [`dev-agent-sharp-lite`](TOP/dev-agent-sharp-lite) | Dev agent instruction, sharper and lighter |
-| [`static website project hosted on GitHub`](<TOP/static website project hosted on GitHub>) | Building and maintaining a static website on GitHub |
-
-## Archive
-
-Older prompts, no longer maintained: [`archive/`](archive/) (`devmodec.md`, `generalv2pctop.md`, `genpc3topen.md`, `ROLE SENIOR SOENG.md`, `template use for projects.md`).
-
-## Quick start
-
-1. Open the instruction that matches your task.
-2. Copy it into your AI tool's project instructions or chat.
-3. Edit or delete the PARAMS lines you don't need.
-4. Add your goal, project details, and constraints.
-
-Prompts are starting points, not guarantees. Specific context and clear goals give better results.
-
-## License
-
-Released under the [GNU GPL v3.0](LICENSE).
+[GNU GPL v3.0](LICENSE).
